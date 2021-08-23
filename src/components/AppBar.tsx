@@ -307,7 +307,7 @@ function AppBar(): JSX.Element {
                                                                         break
                                                                     case ChainId.RINKEBY:
                                                                         address =
-                                                                            '0x7011DE5032Fc40013bcf058D1efBD4D44b74c75A'
+                                                                            '0x5c09598Dc96e056B269fDFaB9e7d8B0762aE5BeE'
                                                                         break
                                                                 }
                                                                 const params: any = {
