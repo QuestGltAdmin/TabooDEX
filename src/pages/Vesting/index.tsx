@@ -155,7 +155,7 @@ export default function ClaimModal() {
         <>
             {' '}
             <Helmet>
-                <title>{i18n._(t`Vesting`)} | Radioshack</title>
+                <title>{i18n._(t`Vesting`)} | TabooSwap</title>
             </Helmet>
             <PageWrapper>
                 <>

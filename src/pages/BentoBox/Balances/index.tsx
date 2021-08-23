@@ -33,7 +33,7 @@ export default function BentoBalances(): JSX.Element {
     return (
         <>
             <Helmet>
-                <title>BentoBox Balances | Radioshack</title>
+                <title>BentoBox Balances | TabooSwap</title>
             </Helmet>
             <Layout
                 left={

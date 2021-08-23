@@ -47,7 +47,7 @@ function AppBar(): JSX.Element {
                             <div className="flex items-center justify-between h-16">
                                 <div className="flex items-center">
                                     <div className="flex-shrink-0">
-                                        <img src={Logo} alt="RadioShack" className="h-9 w-auto" />
+                                        <img src={Logo} alt="TabooSwap" className="h-9 w-auto" />
                                     </div>
                                     <div className="hidden sm:block sm:ml-4">
                                         <div className="flex space-x-2">
@@ -76,7 +76,7 @@ function AppBar(): JSX.Element {
                                             {chainId &&
                                                 [ChainId.MAINNET, ChainId.MATIC, ChainId.RINKEBY, ChainId.BSC].includes(chainId) && (
                                                 <NavLink id={`sushibar-nav-link`} to={'/sushibar'}>
-                                                    {i18n._(t`RadioBar`)}
+                                                    {i18n._(t`TabooBar`)}
                                                 </NavLink>
                                             )}
                                            
@@ -193,7 +193,7 @@ function AppBar(): JSX.Element {
                                             library.provider.isMetaMask && (
                                                 <>
                                                     <QuestionHelper
-                                                        text={i18n._(t`Add xRadio to your Metamask wallet`)}
+                                                        text={i18n._(t`Add xTaboo to your Metamask wallet`)}
                                                     >
                                                         {/* <div
                                                             className="hidden sm:inline-block rounded-md bg-dark-900 hover:bg-dark-800 cursor-pointer"
@@ -203,7 +203,7 @@ function AppBar(): JSX.Element {
                                                                     options: {
                                                                         address:
                                                                             '0xbFa85aF088c28ab112fE40903c97bd8535c5e93c',
-                                                                        symbol: 'xRadio',
+                                                                        symbol: 'xTaboo',
                                                                         decimals: 18,
                                                                         image:
                                                                             'https://raw.githubusercontent.com/sushiswap/assets/master/blockchains/ethereum/assets/0x8798249c2E607446EfB7Ad49eC89dD1865Ff4272/logo.png'
@@ -236,7 +236,7 @@ function AppBar(): JSX.Element {
                                                                     type: 'ERC20',
                                                                     options: {
                                                                         address: address,
-                                                                        symbol: 'xRadio',
+                                                                        symbol: 'xTABOO',
                                                                         decimals: 18,
                                                                         image:
                                                                             'https://www.pikpng.com/pngl/m/418-4188045_logo-radio-shack-circle-clipart.png'
@@ -256,7 +256,7 @@ function AppBar(): JSX.Element {
                                                                         .then(success => {
                                                                             if (success) {
                                                                                 console.log(
-                                                                                    'Successfully added xRadio to MetaMask'
+                                                                                    'Successfully added xTaboo to MetaMask'
                                                                                 )
                                                                             } else {
                                                                                 throw new Error('Something went wrong.')
@@ -287,7 +287,7 @@ function AppBar(): JSX.Element {
                                             library &&
                                             library.provider.isMetaMask && (
                                                 <>
-                                                    <QuestionHelper text={i18n._(t`Add Radio to your Metamask wallet`)}>
+                                                    <QuestionHelper text={i18n._(t`Add Taboo to your Metamask wallet`)}>
                                                         <div
                                                             className="hidden sm:inline-block rounded-md bg-dark-900 hover:bg-dark-800 cursor-pointer"
                                                             onClick={() => {
@@ -314,7 +314,7 @@ function AppBar(): JSX.Element {
                                                                     type: 'ERC20',
                                                                     options: {
                                                                         address: address,
-                                                                        symbol: 'RADIO',
+                                                                        symbol: 'TABOO',
                                                                         decimals: 18,
                                                                         image:
                                                                             'https://www.pikpng.com/pngl/m/418-4188045_logo-radio-shack-circle-clipart.png'
@@ -334,7 +334,7 @@ function AppBar(): JSX.Element {
                                                                         .then(success => {
                                                                             if (success) {
                                                                                 console.log(
-                                                                                    'Successfully added RADIO to MetaMask'
+                                                                                    'Successfully added TABOO to MetaMask'
                                                                                 )
                                                                             } else {
                                                                                 throw new Error('Something went wrong.')
@@ -461,7 +461,7 @@ function AppBar(): JSX.Element {
                                 {chainId &&
                                     [ChainId.MAINNET, ChainId.MATIC, ChainId.RINKEBY, ChainId.BSC].includes(chainId) && (
                                     <NavLink id={`stake-nav-link`} to={'/sushibar'}>
-                                        {i18n._(t`RadioBar`)}
+                                        {i18n._(t`TabooBar`)}
                                     </NavLink>
                                 )}
                                 {chainId === ChainId.MAINNET && (

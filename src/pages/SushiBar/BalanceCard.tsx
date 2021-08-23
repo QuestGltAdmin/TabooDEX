@@ -35,7 +35,7 @@ export default function BalanceCard({
                             <p className="text-caption2 md:text-lg font-bold text-high-emphesis">
                                 {formatFromBalance(xSushiBalance.value)}
                             </p>
-                            <p className="text-caption2 md:text-caption text-primary">xRADIO</p>
+                            <p className="text-caption2 md:text-caption text-primary">xTABOO</p>
                         </div>
                     </div>
                 </div>
@@ -54,7 +54,7 @@ export default function BalanceCard({
                                 {formatFromBalance(sushiBalance.value)}
                                 {/* {sushiEarnings.toPrecision(7)} */}
                             </p>
-                            <p className="text-caption2 md:text-caption text-primary">RADIO</p>
+                            <p className="text-caption2 md:text-caption text-primary">TABOO</p>
                         </div>
                     </div>
                 </div>
@@ -82,7 +82,7 @@ export default function BalanceCard({
                                 text-caption2 font-bold cursor-pointer
                             `}
                         >
-                            {i18n._(t`Your RadioBar Stats`)}
+                            {i18n._(t`Your TabooBar Stats`)}
                         </a>
                     )}
                 </div>

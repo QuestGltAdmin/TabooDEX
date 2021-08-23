@@ -123,7 +123,7 @@ export default function LendingPair({
         >
             <Helmet>
                 <title>
-                    Lend {pair?.asset?.symbol}-{pair?.collateral?.symbol} | RADIO
+                    Lend {pair?.asset?.symbol}-{pair?.collateral?.symbol} | TABOO
                 </title>
             </Helmet>
             <Card

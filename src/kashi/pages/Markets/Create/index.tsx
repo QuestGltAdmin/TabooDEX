@@ -129,7 +129,7 @@ const CreatePair = () => {
             }
         >
             <Helmet>
-                <title>Create Market | Radioshack</title>
+                <title>Create Market | TabooSwap</title>
             </Helmet>
             <Card
                 className="h-full bg-dark-900"

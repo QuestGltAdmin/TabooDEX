@@ -20,7 +20,7 @@ function BentoBox(): JSX.Element {
         <>
             {' '}
             <Helmet>
-                <title>BentoBox | Radioshack</title>
+                <title>BentoBox | TabooSwap</title>
             </Helmet>
             <div>
                 <div

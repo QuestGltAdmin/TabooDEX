@@ -306,7 +306,7 @@ export default function Swap() {
     return (
         <>
             <Helmet>
-                <title>{i18n._(t`Swap`)} | RadioShack</title>
+                <title>{i18n._(t`Swap`)} | TabooSwap</title>
                 <meta
                     name="description"
                     content="Switch allows for swapping of ERC20 compatible tokens across multiple networks"

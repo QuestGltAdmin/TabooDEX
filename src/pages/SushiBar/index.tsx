@@ -7,7 +7,7 @@ import APRCard from './APRCard'
 import StakeCard from './StakeCard'
 import BalanceCard from './BalanceCard'
 import { ChainId } from 'quest-switchswap-sdk'
-import { SUSHI, XSUSHI,RADIO,xRadio } from '../../constants'
+import { SUSHI, XSUSHI,TABOO,xTABOO } from '../../constants'
 import useTokenBalance from '../../hooks/useTokenBalance'
 
 const mockData = {
@@ -24,46 +24,46 @@ export default function XSushi() {
 
 // Rinkeby
     
-    // const sushiBalance = useTokenBalance(RADIO[ChainId.RINKEBY]?.address ?? '')
-    // const xSushiBalance = useTokenBalance(xRadio?.address ?? '')
+    // const sushiBalance = useTokenBalance(TABOO[ChainId.RINKEBY]?.address ?? '')
+    // const xSushiBalance = useTokenBalance(xTABOO?.address ?? '')
   
 // matic    
     const sushiBalance = useTokenBalance(
         (chainId === ChainId.MATIC)
         ? 
-        RADIO[ChainId.MATIC]?.address ?? ''
+        TABOO[ChainId.MATIC]?.address ?? ''
         :
         (chainId === ChainId.RINKEBY)
         ? 
-        RADIO[ChainId.RINKEBY ]?.address ?? ''
+        TABOO[ChainId.RINKEBY ]?.address ?? ''
         :
         (chainId === ChainId.MAINNET)
         ? 
-        RADIO[ChainId.MAINNET ]?.address ?? ''
+        TABOO[ChainId.MAINNET ]?.address ?? ''
         :
-        RADIO[ChainId.BSC ]?.address ?? ''
+        TABOO[ChainId.BSC ]?.address ?? ''
         )
         
     const xSushiBalance = useTokenBalance(
         (chainId === ChainId.MATIC)
         ?
-        xRadio[ChainId.MATIC]?.address ?? ''
+        xTABOO[ChainId.MATIC]?.address ?? ''
         :
         (chainId === ChainId.RINKEBY)
         ?
-        xRadio[ChainId.RINKEBY]?.address ?? ''
+        xTABOO[ChainId.RINKEBY]?.address ?? ''
         :
         (chainId === ChainId.MAINNET)
         ?
-        xRadio[ChainId.MAINNET]?.address ?? ''
+        xTABOO[ChainId.MAINNET]?.address ?? ''
         :
-        xRadio[ChainId.BSC]?.address ?? ''
+        xTABOO[ChainId.BSC]?.address ?? ''
         )
 
     return (
         <>
             <Helmet>
-                <title>xRadio | Radioshack</title>
+                <title>xTABOO | TabooSwap</title>
             </Helmet>
             <div className="flex flex-col w-full min-h-fitContent">
                 <div className="flex mb-6 justify-center">

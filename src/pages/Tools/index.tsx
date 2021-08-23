@@ -86,7 +86,7 @@ export default function Pool() {
     return (
         <>
             <Helmet>
-                <title>{i18n._(t`Tools`)} | Radioshack</title>
+                <title>{i18n._(t`Tools`)} | TabooSwap</title>
             </Helmet>
             <PageWrapper>
                 <SwapPoolTabs active={'pool'} />
