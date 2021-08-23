@@ -1,4 +1,4 @@
-import { ChainId, Token } from 'quest-switchswap-sdk'
+import { ChainId, Token } from 'quest-taboo-sdk'
 import { Tags, TokenInfo, TokenList } from '@uniswap/token-lists'
 
 import { AppState } from '../index'

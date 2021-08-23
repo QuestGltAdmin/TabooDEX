@@ -1,4 +1,4 @@
-import { Token } from 'quest-switchswap-sdk'
+import { Token } from 'quest-taboo-sdk'
 import { useMemo } from 'react'
 import { isAddress } from '../../utils'
 

@@ -1,4 +1,4 @@
-import { ChainId } from 'quest-switchswap-sdk'
+import { ChainId } from 'quest-taboo-sdk'
 
 export type ChainlinkToken = {
     symbol: string

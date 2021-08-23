@@ -1,4 +1,4 @@
-import { ChainId, Token } from 'quest-switchswap-sdk'
+import { ChainId, Token } from 'quest-taboo-sdk'
 import Vibrant from 'node-vibrant'
 import { shade } from 'polished'
 import { useLayoutEffect, useState } from 'react'

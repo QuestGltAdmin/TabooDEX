@@ -1,4 +1,4 @@
-import { Pair } from 'quest-switchswap-sdk'
+import { Pair } from 'quest-taboo-sdk'
 import { darken } from 'polished'
 import React from 'react'
 import styled from 'styled-components'

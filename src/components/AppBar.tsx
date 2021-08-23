@@ -1,4 +1,4 @@
-import { ChainId, Currency } from 'quest-switchswap-sdk'
+import { ChainId, Currency } from 'quest-taboo-sdk'
 import React, { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import Logo from '../assets/images/logo.svg'
@@ -75,7 +75,7 @@ function AppBar(): JSX.Element {
                                             )} */}
                                             {chainId &&
                                                 [ChainId.MAINNET, ChainId.MATIC, ChainId.RINKEBY, ChainId.BSC].includes(chainId) && (
-                                                <NavLink id={`sushibar-nav-link`} to={'/sushibar'}>
+                                                <NavLink id={`sushibar-nav-link`} to={'/taboobar'}>
                                                     {i18n._(t`TabooBar`)}
                                                 </NavLink>
                                             )}
@@ -460,7 +460,7 @@ function AppBar(): JSX.Element {
                                     )}
                                 {chainId &&
                                     [ChainId.MAINNET, ChainId.MATIC, ChainId.RINKEBY, ChainId.BSC].includes(chainId) && (
-                                    <NavLink id={`stake-nav-link`} to={'/sushibar'}>
+                                    <NavLink id={`stake-nav-link`} to={'/taboobar'}>
                                         {i18n._(t`TabooBar`)}
                                     </NavLink>
                                 )}

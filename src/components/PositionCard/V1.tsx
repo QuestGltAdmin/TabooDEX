@@ -1,4 +1,4 @@
-import { Token, TokenAmount, WETH } from 'quest-switchswap-sdk'
+import { Token, TokenAmount, WETH } from 'quest-taboo-sdk'
 import React, { useContext } from 'react'
 import { Link, RouteComponentProps, withRouter } from 'react-router-dom'
 import { Text } from 'rebass'

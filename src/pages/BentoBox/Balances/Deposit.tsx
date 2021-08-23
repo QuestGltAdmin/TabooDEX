@@ -1,4 +1,4 @@
-import { Token, TokenAmount, WETH } from 'quest-switchswap-sdk'
+import { Token, TokenAmount, WETH } from 'quest-taboo-sdk'
 import { ApprovalState, useApproveCallback } from 'hooks/useApproveCallback'
 import { BENTOBOX_ADDRESS } from 'kashi'
 import { Button } from 'components'

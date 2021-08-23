@@ -1,4 +1,4 @@
-import { ChainId, Token, TokenAmount } from 'quest-switchswap-sdk'
+import { ChainId, Token, TokenAmount } from 'quest-taboo-sdk'
 import { useBoringHelperContract, useDashboardContract, useQuickSwapFactoryContract } from 'hooks/useContract'
 import { useCallback, useEffect, useRef, useState } from 'react'
 

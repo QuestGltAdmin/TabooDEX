@@ -1,4 +1,4 @@
-import { ChainId, JSBI, Pair, Route, Token, TokenAmount, Trade, TradeType } from 'quest-switchswap-sdk'
+import { ChainId, JSBI, Pair, Route, Token, TokenAmount, Trade, TradeType } from 'quest-taboo-sdk'
 import { computeTradePriceBreakdown } from './prices'
 
 describe('prices', () => {

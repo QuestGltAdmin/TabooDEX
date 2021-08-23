@@ -1,4 +1,4 @@
-import { Currency, Pair, ChainId } from 'quest-switchswap-sdk'
+import { Currency, Pair, ChainId } from 'quest-taboo-sdk'
 import { darken } from 'polished'
 import React, { useCallback, useState } from 'react'
 import styled from 'styled-components'

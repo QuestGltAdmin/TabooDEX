@@ -1,4 +1,4 @@
-import { Trade, TradeType } from 'quest-switchswap-sdk'
+import { Trade, TradeType } from 'quest-taboo-sdk'
 import React, { useContext, useMemo, useState } from 'react'
 import { Repeat } from 'react-feather'
 import { Text } from 'rebass'

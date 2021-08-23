@@ -1,4 +1,4 @@
-import { Price } from 'quest-switchswap-sdk'
+import { Price } from 'quest-taboo-sdk'
 import React, { useContext } from 'react'
 import { Repeat } from 'react-feather'
 import { Text } from 'rebass'

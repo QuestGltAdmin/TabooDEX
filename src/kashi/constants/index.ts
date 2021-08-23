@@ -1,5 +1,5 @@
 import { BigNumber } from '@ethersproject/bignumber'
-import { ChainId } from 'quest-switchswap-sdk'
+import { ChainId } from 'quest-taboo-sdk'
 import { ethers } from 'ethers'
 
 // Functions that need accrue to be called

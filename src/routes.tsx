@@ -1,4 +1,4 @@
-import { ChainId } from 'quest-switchswap-sdk'
+import { ChainId } from 'quest-taboo-sdk'
 import React from 'react'
 import { Redirect, Route, RouteComponentProps, useLocation, Switch } from 'react-router-dom'
 import { useActiveWeb3React } from 'hooks/useActiveWeb3React'
@@ -81,13 +81,13 @@ function Routes(): JSX.Element {
 
             {/* SushiBar Staking */}
             {(chainId === ChainId.MAINNET || chainId === ChainId.MATIC || chainId === ChainId.RINKEBY || chainId === ChainId.BSC) && ( 
-            <Route exact strict path="/sushibar" component={SushiBar} />
+            <Route exact strict path="/taboobar" component={SushiBar} />
             )}
             {(chainId === ChainId.MAINNET || chainId === ChainId.MATIC || chainId === ChainId.RINKEBY || chainId === ChainId.BSC) && (
-                <Route exact strict path="/sushibar/transactions" component={SushiBarTransactions} />
+                <Route exact strict path="/taboobar/transactions" component={SushiBarTransactions} />
             )}
             {(chainId === ChainId.MAINNET || chainId === ChainId.MATIC || chainId === ChainId.RINKEBY || chainId === ChainId.BSC) && ( 
-            <Route exact strict path="/sushibar/tips" component={SushiBarTips} />
+            <Route exact strict path="/taboobar/tips" component={SushiBarTips} />
             )}
             {(chainId === ChainId.MAINNET || chainId === ChainId.MATIC || chainId === ChainId.RINKEBY || chainId === ChainId.BSC) && ( 
             <Route exact strict path="/stake" component={SushiBar} />

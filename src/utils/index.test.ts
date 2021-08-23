@@ -1,6 +1,6 @@
 import { BigNumber } from '@ethersproject/bignumber'
 import { AddressZero } from '@ethersproject/constants'
-import { ChainId, JSBI, Percent, Token, TokenAmount } from 'quest-switchswap-sdk'
+import { ChainId, JSBI, Percent, Token, TokenAmount } from 'quest-taboo-sdk'
 import {
     basisPointsToPercent,
     calculateGasMargin,

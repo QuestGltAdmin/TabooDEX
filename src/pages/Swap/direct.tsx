@@ -1,4 +1,4 @@
-import { CurrencyAmount, JSBI, Token, Trade } from 'quest-switchswap-sdk'
+import { CurrencyAmount, JSBI, Token, Trade } from 'quest-taboo-sdk'
 import UnsupportedCurrencyFooter from 'components/swap/UnsupportedCurrencyFooter'
 import { useIsTransactionUnsupported } from 'hooks/Trades'
 import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react'

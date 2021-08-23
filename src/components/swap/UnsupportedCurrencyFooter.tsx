@@ -1,4 +1,4 @@
-import { Currency, Token } from 'quest-switchswap-sdk'
+import { Currency, Token } from 'quest-taboo-sdk'
 import { ButtonEmpty } from 'components/ButtonLegacy'
 import Card, { OutlineCard } from 'components/CardLegacy'
 import { AutoColumn } from 'components/Column'

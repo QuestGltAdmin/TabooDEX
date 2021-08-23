@@ -6,7 +6,7 @@ import InfoCard from './InfoCard'
 import APRCard from './APRCard'
 import StakeCard from './StakeCard'
 import BalanceCard from './BalanceCard'
-import { ChainId } from 'quest-switchswap-sdk'
+import { ChainId } from 'quest-taboo-sdk'
 import { SUSHI, XSUSHI,TABOO,xTABOO } from '../../constants'
 import useTokenBalance from '../../hooks/useTokenBalance'
 

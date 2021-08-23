@@ -1,4 +1,4 @@
-import { Currency, ETHER, Token } from 'quest-switchswap-sdk'
+import { Currency, ETHER, Token } from 'quest-taboo-sdk'
 
 export function currencyId(currency: Currency): string {
     if (currency === ETHER) return 'ETH'

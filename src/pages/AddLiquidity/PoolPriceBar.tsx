@@ -1,4 +1,4 @@
-import { Currency, Percent, Price } from 'quest-switchswap-sdk'
+import { Currency, Percent, Price } from 'quest-taboo-sdk'
 import React, { useContext } from 'react'
 import { Text } from 'rebass'
 import { ThemeContext } from 'styled-components'
