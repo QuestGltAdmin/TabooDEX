@@ -69,7 +69,7 @@ export default function XSushi() {
                 <div className="flex mb-6 justify-center">
                     <InfoCard />
                     <div className="hidden md:flex justify-center align-center w-72 ml-6">
-                        <img src={XSushiSign} alt={'xsushi sign'} />
+                        <img src={XSushiSign} alt={'xTaboo sign'} />
                     </div>
                 </div>
                 <div className="flex justify-center">

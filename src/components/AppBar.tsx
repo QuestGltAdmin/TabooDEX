@@ -202,7 +202,7 @@ function AppBar(): JSX.Element {
                                                                     type: 'ERC20',
                                                                     options: {
                                                                         address:
-                                                                            '0xbFa85aF088c28ab112fE40903c97bd8535c5e93c',
+                                                                            '0xB8f6831aB85092b918c68CfB47c514702A7b1F57',
                                                                         symbol: 'xTaboo',
                                                                         decimals: 18,
                                                                         image:
@@ -229,7 +229,7 @@ function AppBar(): JSX.Element {
                                                                         break
                                                                     case ChainId.RINKEBY:
                                                                         address =
-                                                                            '0xbFa85aF088c28ab112fE40903c97bd8535c5e93c'
+                                                                            '0xB8f6831aB85092b918c68CfB47c514702A7b1F57'
                                                                         break
                                                                 }
                                                                 const params: any = {
@@ -239,7 +239,7 @@ function AppBar(): JSX.Element {
                                                                         symbol: 'xTABOO',
                                                                         decimals: 18,
                                                                         image:
-                                                                            'https://www.pikpng.com/pngl/m/418-4188045_logo-radio-shack-circle-clipart.png'
+                                                                            'https://s2.coinmarketcap.com/static/img/coins/64x64/10586.png'
                                                                     }
                                                                 }    
 
@@ -317,7 +317,7 @@ function AppBar(): JSX.Element {
                                                                         symbol: 'TABOO',
                                                                         decimals: 18,
                                                                         image:
-                                                                            'https://www.pikpng.com/pngl/m/418-4188045_logo-radio-shack-circle-clipart.png'
+                                                                            'https://s2.coinmarketcap.com/static/img/coins/64x64/10586.png'
                                                                     }
                                                                 }
 

@@ -142,24 +142,24 @@ export default function StakeCard({ sushiBalance, xSushiBalance }: StakeCardProp
     const [approvalState, approve] = useApproveCallback(     
         (chainId === 137)
         ? new TokenAmount(
-            new Token(137, '0xbea6aff7067d1db51145039c6484a9b670c705ad', 18, 'TABOO', ''),
+            new Token(137, '0xbea6aff7067d1db51145039c6484a9b670c705ad', 18, 'xTABOO', ''), //adress need to change
             parsedInput.value.toString()
         )  
         :
         (chainId === 4)
         ? new TokenAmount(
-            new Token(4, '0x5c09598Dc96e056B269fDFaB9e7d8B0762aE5BeE', 18, 'TABOO', ''),
+            new Token(4, '0xB8f6831aB85092b918c68CfB47c514702A7b1F57', 18, 'xTABOO', ''),
             parsedInput.value.toString()
         )
         :
         (chainId === 56)
         ? new TokenAmount(
-            new Token(56, '0xbea6aff7067d1db51145039c6484a9b670c705ad', 18, 'TABOO', ''),    //address need to change
+            new Token(56, '0xbea6aff7067d1db51145039c6484a9b670c705ad', 18, 'xTABOO', ''),    //address need to change
             parsedInput.value.toString()
         )
         :
          new TokenAmount(
-            new Token(1, '0xbea6aff7067d1db51145039c6484a9b670c705ad', 18, 'TABOO', ''),     //address need to change
+            new Token(1, '0xbea6aff7067d1db51145039c6484a9b670c705ad', 18, 'xTABOO', ''),     //address need to change
             parsedInput.value.toString()
         ),
         (chainId === 137) ? BAR_ADDRESS[137] :(chainId === 4) ? BAR_ADDRESS[4] :(chainId === 56) ? BAR_ADDRESS[56] : BAR_ADDRESS[1]  
