@@ -309,7 +309,7 @@ export default function Swap() {
                 <title>{i18n._(t`Swap`)} | TabooSwap</title>
                 <meta
                     name="description"
-                    content="Switch allows for swapping of ERC20 compatible tokens across multiple networks"
+                    content="Taboo allows for swapping of ERC20 compatible tokens across multiple networks"
                 />
             </Helmet>
             <TokenWarningModal

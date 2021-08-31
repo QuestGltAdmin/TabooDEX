@@ -142,7 +142,7 @@ export default function SwapModalFooter({
                             {i18n._(t`You Earn`)}
                         </TYPE.black>
                         <QuestionHelper
-                            text={i18n._(t`Your Earning on SwitchSwap.`)}
+                            text={i18n._(t`Your Earning on TabooSwap.`)}
                         />
                     </RowFixed>
                     <FormattedPriceImpact priceImpact={priceImpactWithoutFee} />

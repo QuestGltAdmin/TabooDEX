@@ -205,7 +205,7 @@ export default function WalletModal({
         })
     }, [toggleWalletModal])
 
-    // get wallets user can switch too, depending on device/browser
+    // get wallets user can Taboo too, depending on device/browser
     function getOptions() {
         const isMetamask = window.ethereum && window.ethereum.isMetaMask
         return Object.keys(SUPPORTED_WALLETS).map(key => {

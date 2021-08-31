@@ -97,7 +97,7 @@ function TradeSummary({ trade, allowedSlippage }: { trade: Trade; allowedSlippag
                         <div className="text-secondary text-sm">{i18n._(t`You Earn`)}</div>
                         <QuestionHelper
                             text={i18n._(
-                                t`Your Earning on SwitchSwap.`
+                                t`Your Earning on TabooSwap.`
                             )}
                         />
                     </RowFixed>

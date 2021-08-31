@@ -174,7 +174,7 @@ function AppBar(): JSX.Element {
                                                         >
                                                             <img
                                                                 src={`https://raw.githubusercontent.com/sushiswap/assets/master/blockchains/ethereum/assets/0xe9F84dE264E91529aF07Fa2C746e934397810334/logo.png`}
-                                                                alt="Switch Network"
+                                                                alt="Taboo Network"
                                                                 style={{
                                                                     minWidth: 36,
                                                                     minHeight: 36,
@@ -268,7 +268,7 @@ function AppBar(): JSX.Element {
                                                         >
                                                             <img
                                                                 src={`${process.env.PUBLIC_URL}/images/tokens/xsushi-square.jpg`}
-                                                                alt="Switch Network"
+                                                                alt="Taboo Network"
                                                                 style={{
                                                                     minWidth: 36,
                                                                     minHeight: 36,
@@ -346,7 +346,7 @@ function AppBar(): JSX.Element {
                                                         >
                                                             <img
                                                                 src={`${process.env.PUBLIC_URL}/images/tokens/sushi-square.jpg`}
-                                                                alt="Switch Network"
+                                                                alt="Taboo Network"
                                                                 style={{
                                                                     minWidth: 36,
                                                                     minHeight: 36,

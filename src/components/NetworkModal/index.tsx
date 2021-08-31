@@ -158,7 +158,7 @@ export default function NetworkModal(): JSX.Element | null {
                                 <div className="flex items-center h-full w-full bg-dark-1000 rounded p-3">
                                     <img
                                         src={NETWORK_ICON[key]}
-                                        alt="Switch Network"
+                                        alt="Taboo Network"
                                         className="rounded-md mr-3 w-8 h-8"
                                     />
                                     <div className="text-primary font-bold">{NETWORK_LABEL[key]}</div>
@@ -176,7 +176,7 @@ export default function NetworkModal(): JSX.Element | null {
                             }}
                             className="flex items-center bg-dark-800 hover:bg-dark-700 w-full rounded p-3 cursor-pointer"
                         >
-                            <img src={NETWORK_ICON[key]} alt="Switch Network" className="rounded-md mr-2 w-8 h-8" />
+                            <img src={NETWORK_ICON[key]} alt="Taboo Network" className="rounded-md mr-2 w-8 h-8" />
                             <div className="text-primary font-bold">{NETWORK_LABEL[key]}</div>
                         </button>
                     )

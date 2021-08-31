@@ -19,7 +19,7 @@ function Web3Network(): JSX.Element | null {
             <div className="grid grid-flow-col auto-cols-max items-center rounded-lg bg-dark-1000 text-sm text-secondary py-2 px-3 pointer-events-auto">
                 <img
                     src={NETWORK_ICON[chainId]}
-                    alt="Switch Network"
+                    alt="Taboo Network"
                     className="rounded-md mr-2"
                     style={{ width: 22, height: 22 }}
                 />
