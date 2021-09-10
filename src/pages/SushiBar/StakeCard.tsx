@@ -148,7 +148,7 @@ export default function StakeCard({ sushiBalance, xSushiBalance }: StakeCardProp
         :
         (chainId === 4)
         ? new TokenAmount(
-            new Token(4, '0xB8f6831aB85092b918c68CfB47c514702A7b1F57', 18, 'xTABOO', ''),
+            new Token(4, '0x5c09598Dc96e056B269fDFaB9e7d8B0762aE5BeE', 18, 'xTABOO', ''),
             parsedInput.value.toString()
         )
         :
