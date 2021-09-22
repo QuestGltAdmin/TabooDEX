@@ -402,7 +402,7 @@ function AppBar(): JSX.Element {
                                                 chainId
                                             ) && <Web3Faucet />}
 
-                                        <MoreMenu />
+                                       {/* <MoreMenu /> */}
                                     </div>
                                 </div>
                                 <div className="-mr-2 flex sm:hidden">
