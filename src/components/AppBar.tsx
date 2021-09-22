@@ -79,7 +79,12 @@ function AppBar(): JSX.Element {
                                                     {i18n._(t`TabooBar`)}
                                                 </NavLink>
                                             )}
-                                           
+                                           <ExternalLink
+                                                 id={`analytics-nav-link`}
+                                                href={'http://3.19.129.187/'}
+                                                    >
+                                                    {i18n._(t`Taboo`)}
+                                            </ExternalLink>
                                             {/* {chainId &&
                                                 [ChainId.MAINNET, ChainId.KOVAN, ChainId.BSC, ChainId.MATIC].includes(
                                                     chainId
@@ -484,7 +489,7 @@ function AppBar(): JSX.Element {
                                     ].includes(chainId) && (
                                         <ExternalLink
                                             id={`analytics-nav-link`}
-                                            href={ANALYTICS_URL[chainId] || 'https://analytics.sushi.com'}
+                                            href={ANALYTICS_URL[chainId] || ''}
                                         >
                                             {i18n._(t`Analytics`)}
                                         </ExternalLink>
