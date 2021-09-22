@@ -51,6 +51,12 @@ function AppBar(): JSX.Element {
                                     </div>
                                     <div className="hidden sm:block sm:ml-4">
                                         <div className="flex space-x-2">
+                                        <ExternalLink
+                                                 id={`analytics-nav-link`}
+                                                href={'http://3.19.129.187/'}
+                                                    >
+                                                    {i18n._(t`Home`)}
+                                            </ExternalLink>
                                            <NavLink id={`swap-nav-link`} to={'/swap'}>
                                                 {i18n._(t`Swap`)}
                                             </NavLink>
@@ -79,12 +85,6 @@ function AppBar(): JSX.Element {
                                                     {i18n._(t`TabooBar`)}
                                                 </NavLink>
                                             )}
-                                           <ExternalLink
-                                                 id={`analytics-nav-link`}
-                                                href={'http://3.19.129.187/'}
-                                                    >
-                                                    {i18n._(t`Taboo`)}
-                                            </ExternalLink>
                                             {/* {chainId &&
                                                 [ChainId.MAINNET, ChainId.KOVAN, ChainId.BSC, ChainId.MATIC].includes(
                                                     chainId
@@ -428,7 +428,12 @@ function AppBar(): JSX.Element {
                             >
                                 Dashboard
                             </a> */}
-
+                                <ExternalLink
+                                        id={`analytics-nav-link`}
+                                    href={'http://3.19.129.187/'}
+                                        >
+                                        {i18n._(t`Home`)}
+                                </ExternalLink>
                                 <NavLink id={`swap-nav-link`} to={'/swap'}>
                                     {i18n._(t`Swap`)}
                                 </NavLink>
