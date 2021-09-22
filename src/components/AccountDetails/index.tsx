@@ -7,8 +7,9 @@ import FortmaticIcon from '../../assets/images/fortmaticIcon.png'
 import PortisIcon from '../../assets/images/portisIcon.png'
 import TorusIcon from '../../assets/images/torusIcon.png'
 import WalletConnectIcon from '../../assets/images/walletConnectIcon.svg'
+import trustWalletIcon from '../../assets/images/trustWallet.png'
 import { ReactComponent as Close } from '../../assets/images/x.svg'
-import { fortmatic, injected, portis, torus, walletconnect, walletlink } from '../../connectors'
+import { fortmatic, injected, portis, torus, trustwallet, walletconnect, walletlink } from '../../connectors'
 import { SUPPORTED_WALLETS } from '../../constants'
 import { useActiveWeb3React } from '../../hooks/useActiveWeb3React'
 import { AppDispatch } from '../../state'
@@ -252,6 +253,12 @@ export default function AccountDetails({
             return (
                 <IconWrapper size={16}>
                     <img src={WalletConnectIcon} alt={'wallet connect logo'} />
+                </IconWrapper>
+            )
+        } else if (connector === trustwallet) {
+            return (
+                <IconWrapper size={16}>
+                    <img src={trustWalletIcon} alt={'trust wallet'} />
                 </IconWrapper>
             )
         } else if (connector === walletlink) {

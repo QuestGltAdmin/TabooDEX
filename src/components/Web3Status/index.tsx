@@ -9,7 +9,8 @@ import FortmaticIcon from '../../assets/images/fortmaticIcon.png'
 import LatticeIcon from '../../assets/images/gridPlusWallet.png'
 import PortisIcon from '../../assets/images/portisIcon.png'
 import WalletConnectIcon from '../../assets/images/walletConnectIcon.svg'
-import { fortmatic, injected, lattice, portis, walletconnect, walletlink } from '../../connectors'
+import trustWalletIcon from '../../assets/images/trustWallet.png'
+import { fortmatic, injected, lattice, portis, trustwallet, walletconnect, walletlink } from '../../connectors'
 import { NetworkContextName } from '../../constants'
 import useENSName from '../../hooks/useENSName'
 import { useWalletModalToggle } from '../../state/application/hooks'
@@ -138,6 +139,12 @@ function StatusIcon({ connector }: { connector: AbstractConnector }) {
         return (
             <IconWrapper size={16}>
                 <img src={WalletConnectIcon} alt={'Wallet Connect'} />
+            </IconWrapper>
+        )
+    } else if (connector === trustwallet) {
+        return (
+            <IconWrapper size={16}>
+                <img src={trustWalletIcon} alt={'Trust Wallet'} />
             </IconWrapper>
         )
     } else if (connector === lattice) {

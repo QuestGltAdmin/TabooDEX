@@ -1,5 +1,5 @@
 import { ChainId, JSBI, Percent, Token, WETH } from 'quest-taboo-sdk'
-import { fortmatic, injected, lattice, portis, torus, walletconnect, walletlink } from '../connectors'
+import { fortmatic, injected, lattice, portis, torus, trustwallet, walletconnect, walletlink } from '../connectors'
 
 import { AbstractConnector } from '@web3-react/abstract-connector'
 
@@ -387,6 +387,15 @@ export const SUPPORTED_WALLETS: { [key: string]: WalletInfo } = {
         name: 'WalletConnect',
         iconName: 'walletConnectIcon.svg',
         description: 'Connect to Trust Wallet, Rainbow Wallet and more...',
+        href: null,
+        color: '#4196FC',
+        mobile: true
+    },
+    TRUST_WALLET: {
+        connector: trustwallet,
+        name: 'Trust Wallet',
+        iconName: 'trustWallet.png',
+        description: 'Connect to Trust Wallet',
         href: null,
         color: '#4196FC',
         mobile: true

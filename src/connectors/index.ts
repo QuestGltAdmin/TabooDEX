@@ -81,6 +81,15 @@ export const walletconnect = new WalletConnectConnector({
     pollingInterval: 15000
 })
 
+export const trustwallet = new WalletConnectConnector({
+    rpc: {
+        [ChainId.MAINNET]: RPC[ChainId.MAINNET]
+    },
+    bridge: 'https://bridge.walletconnect.org',
+    qrcode: true,
+    pollingInterval: 15000
+})
+
 // mainnet only
 export const lattice = new LatticeConnector({
     chainId: 1,
