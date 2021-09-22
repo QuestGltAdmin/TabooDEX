@@ -446,7 +446,7 @@ function AppBar(): JSX.Element {
                                     {i18n._(t`Pool`)}
                                 </NavLink>
 
-                                {chainId && [ChainId.MAINNET, ChainId.MATIC].includes(chainId) && (
+                                {/* {chainId && [ChainId.MAINNET, ChainId.MATIC].includes(chainId) && (
                                     <NavLink id={`yield-nav-link`} to={'/yield'}>
                                         {i18n._(t`Yield`)}
                                     </NavLink>
@@ -462,14 +462,14 @@ function AppBar(): JSX.Element {
                                         <NavLink id={`bento-nav-link`} to={'/bento'}>
                                             {i18n._(t`BentoBox`)}
                                         </NavLink>
-                                    )}
+                                    )} */}
                                 {chainId &&
                                     [ChainId.MAINNET, ChainId.MATIC, ChainId.RINKEBY, ChainId.BSC].includes(chainId) && (
                                     <NavLink id={`stake-nav-link`} to={'/taboobar'}>
                                         {i18n._(t`TabooBar`)}
                                     </NavLink>
                                 )}
-                                {chainId === ChainId.MAINNET && (
+                                {/* {chainId === ChainId.MAINNET && (
                                     <ExternalLink id={`stake-nav-link`} href={'https://miso.sushi.com'}>
                                         {i18n._(t`Miso`)}
                                     </ExternalLink>
@@ -493,7 +493,7 @@ function AppBar(): JSX.Element {
                                         >
                                             {i18n._(t`Analytics`)}
                                         </ExternalLink>
-                                    )}
+                                    )} */}
                             </div>
                         </Disclosure.Panel>
                     </>
