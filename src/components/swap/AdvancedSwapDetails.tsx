@@ -76,7 +76,7 @@ function TradeSummary({ trade, allowedSlippage }: { trade: Trade; allowedSlippag
                             : '-'}
                     </div>
                 </RowBetween>
-                <RowBetween>
+                {/* <RowBetween>
                     <RowFixed>
                         <div className="text-secondary text-sm">{i18n._(t`You Save`)}</div>
                         <QuestionHelper
@@ -108,7 +108,7 @@ function TradeSummary({ trade, allowedSlippage }: { trade: Trade; allowedSlippag
                             : '-'}
                     </div>
                 </RowBetween>
-            
+             */}
             </AutoColumn>
         </>
     )

@@ -152,6 +152,12 @@ export default function StakeCard({ sushiBalance, xSushiBalance }: StakeCardProp
             parsedInput.value.toString()
         )
         :
+        (chainId === 3)
+        ? new TokenAmount(
+            new Token(4, '0x1BE28AdF4ee250CBC9c6c80f9cAaC378085a440F', 18, 'xTABOO', ''),
+            parsedInput.value.toString()
+        )
+        :
         (chainId === 56)
         ? new TokenAmount(
             new Token(56, '0xbea6aff7067d1db51145039c6484a9b670c705ad', 18, 'xTABOO', ''),    //address need to change
@@ -162,7 +168,7 @@ export default function StakeCard({ sushiBalance, xSushiBalance }: StakeCardProp
             new Token(1, '0xbea6aff7067d1db51145039c6484a9b670c705ad', 18, 'xTABOO', ''),     //address need to change
             parsedInput.value.toString()
         ),
-        (chainId === 137) ? BAR_ADDRESS[137] :(chainId === 4) ? BAR_ADDRESS[4] :(chainId === 56) ? BAR_ADDRESS[56] : BAR_ADDRESS[1]  
+        (chainId === 137) ? BAR_ADDRESS[137] :(chainId === 4) ? BAR_ADDRESS[4] :(chainId === 3) ? BAR_ADDRESS[3] :(chainId === 56) ? BAR_ADDRESS[56] : BAR_ADDRESS[1]  
     )
 
     console.log('approvalState:', approvalState, parsedInput.value.toString())

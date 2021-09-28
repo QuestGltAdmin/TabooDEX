@@ -80,16 +80,16 @@ function Routes(): JSX.Element {
             )}
 
             {/* SushiBar Staking */}
-            {(chainId === ChainId.MAINNET || chainId === ChainId.MATIC || chainId === ChainId.RINKEBY || chainId === ChainId.BSC) && ( 
+            {(chainId === ChainId.MAINNET || chainId === ChainId.MATIC || chainId === ChainId.RINKEBY || chainId === ChainId.ROPSTEN || chainId === ChainId.BSC) && ( 
             <Route exact strict path="/taboobar" component={SushiBar} />
             )}
-            {(chainId === ChainId.MAINNET || chainId === ChainId.MATIC || chainId === ChainId.RINKEBY || chainId === ChainId.BSC) && (
+            {(chainId === ChainId.MAINNET || chainId === ChainId.MATIC || chainId === ChainId.RINKEBY || chainId === ChainId.ROPSTEN || chainId === ChainId.BSC) && (
                 <Route exact strict path="/taboobar/transactions" component={SushiBarTransactions} />
             )}
-            {(chainId === ChainId.MAINNET || chainId === ChainId.MATIC || chainId === ChainId.RINKEBY || chainId === ChainId.BSC) && ( 
+            {(chainId === ChainId.MAINNET || chainId === ChainId.MATIC || chainId === ChainId.RINKEBY || chainId === ChainId.ROPSTEN || chainId === ChainId.BSC) && ( 
             <Route exact strict path="/taboobar/tips" component={SushiBarTips} />
             )}
-            {(chainId === ChainId.MAINNET || chainId === ChainId.MATIC || chainId === ChainId.RINKEBY || chainId === ChainId.BSC) && ( 
+            {(chainId === ChainId.MAINNET || chainId === ChainId.MATIC || chainId === ChainId.RINKEBY || chainId === ChainId.ROPSTEN || chainId === ChainId.BSC) && ( 
             <Route exact strict path="/stake" component={SushiBar} />
             )}
             {/* Tools */}

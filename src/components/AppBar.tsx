@@ -80,7 +80,7 @@ function AppBar(): JSX.Element {
                                                 </NavLink>
                                             )} */}
                                             {chainId &&
-                                                [ChainId.MAINNET, ChainId.MATIC, ChainId.RINKEBY, ChainId.BSC].includes(chainId) && (
+                                                [ChainId.MAINNET, ChainId.MATIC, ChainId.RINKEBY, ChainId.ROPSTEN, ChainId.BSC].includes(chainId) && (
                                                 <NavLink id={`sushibar-nav-link`} to={'/taboobar'}>
                                                     {i18n._(t`TabooBar`)}
                                                 </NavLink>
@@ -193,7 +193,7 @@ function AppBar(): JSX.Element {
                                                 </>
                                             )}
                                         {chainId &&
-                                            [ChainId.MAINNET, ChainId.MATIC, ChainId.RINKEBY, ChainId.BSC].includes(chainId) &&
+                                            [ChainId.MAINNET, ChainId.MATIC, ChainId.RINKEBY, ChainId.ROPSTEN, ChainId.BSC].includes(chainId) &&
                                             library &&
                                             library.provider.isMetaMask && (
                                                 <>
@@ -235,6 +235,10 @@ function AppBar(): JSX.Element {
                                                                     case ChainId.RINKEBY:
                                                                         address =
                                                                             '0xB8f6831aB85092b918c68CfB47c514702A7b1F57'
+                                                                        break
+                                                                    case ChainId.ROPSTEN:
+                                                                        address =
+                                                                            '0x3a660BC261A27b244606368e81C0D79F4b1bdc6e'
                                                                         break
                                                                 }
                                                                 const params: any = {
@@ -288,7 +292,7 @@ function AppBar(): JSX.Element {
                                             )}
 
                                         {chainId &&
-                                            [ChainId.MAINNET, ChainId.BSC, ChainId.MATIC, ChainId.RINKEBY].includes(chainId) &&
+                                            [ChainId.MAINNET, ChainId.BSC, ChainId.MATIC, ChainId.RINKEBY , ChainId.ROPSTEN].includes(chainId) &&
                                             library &&
                                             library.provider.isMetaMask && (
                                                 <>
@@ -314,6 +318,10 @@ function AppBar(): JSX.Element {
                                                                         address =
                                                                             '0x5c09598Dc96e056B269fDFaB9e7d8B0762aE5BeE'
                                                                         break
+                                                                    case ChainId.ROPSTEN:
+                                                                            address =
+                                                                                '0x1BE28AdF4ee250CBC9c6c80f9cAaC378085a440F'
+                                                                            break
                                                                 }
                                                                 const params: any = {
                                                                     type: 'ERC20',
@@ -469,7 +477,7 @@ function AppBar(): JSX.Element {
                                         </NavLink>
                                     )} */}
                                 {chainId &&
-                                    [ChainId.MAINNET, ChainId.MATIC, ChainId.RINKEBY, ChainId.BSC].includes(chainId) && (
+                                    [ChainId.MAINNET, ChainId.MATIC, ChainId.RINKEBY, ChainId.ROPSTEN, ChainId.BSC].includes(chainId) && (
                                     <NavLink id={`stake-nav-link`} to={'/taboobar'}>
                                         {i18n._(t`TabooBar`)}
                                     </NavLink>

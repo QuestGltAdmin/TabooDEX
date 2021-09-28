@@ -70,6 +70,13 @@ export const TABOO: ChainTokenMap = {
         'TABOO',
         'TABOOToken'
     ),
+    [ChainId.ROPSTEN]: new Token(
+        ChainId.ROPSTEN,
+        '0x1BE28AdF4ee250CBC9c6c80f9cAaC378085a440F',
+        18,
+        'TABOO',
+        'TABOOToken'
+    ),
     [ChainId.BSC]: new Token(
         ChainId.BSC,
         '0x52B8E9296B3c605eA7e9ecF1d201254bc9D55F54',   // ADDRESS NEED TO UPDATE
@@ -105,6 +112,13 @@ export const xTABOO: ChainTokenMap = {
     [ChainId.RINKEBY]: new Token(
         ChainId.RINKEBY,
         '0xB8f6831aB85092b918c68CfB47c514702A7b1F57',
+        18,
+        'xTABOO',
+        'TabooBar'
+    ),
+    [ChainId.ROPSTEN]: new Token(
+        ChainId.ROPSTEN,
+        '0x3a660BC261A27b244606368e81C0D79F4b1bdc6e',
         18,
         'xTABOO',
         'TabooBar'
@@ -284,8 +298,6 @@ export const XSUSHI_CALL = new Token(
 )
 
 export const XSUSHI = new Token(ChainId.MAINNET, '0x8798249c2E607446EfB7Ad49eC89dD1865Ff4272', 18, 'xSUSHI', 'SushiBar')
-// export const xShack = new Token(ChainId.MATIC, '0xbea6aff7067d1db51145039c6484a9b670c705ad', 18, 'XSHACK', 'TABOOBar')
-// export const xTABOO = new Token(ChainId.RINKEBY, '0xB8f6831aB85092b918c68CfB47c514702A7b1F57', 18, 'xTABOO', 'TabooBar')
 export const LIFT = new Token(ChainId.MAINNET, '0xf9209d900f7ad1DC45376a2caA61c78f6dEA53B6', 18, 'LIFT', 'LiftKitchen')
 export const LFBTC = new Token(
     ChainId.MAINNET,

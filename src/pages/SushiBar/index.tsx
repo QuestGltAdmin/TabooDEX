@@ -37,6 +37,10 @@ export default function XSushi() {
         ? 
         TABOO[ChainId.RINKEBY ]?.address ?? ''
         :
+        (chainId === ChainId.ROPSTEN)
+        ? 
+        TABOO[ChainId.ROPSTEN ]?.address ?? ''
+        :
         (chainId === ChainId.MAINNET)
         ? 
         TABOO[ChainId.MAINNET ]?.address ?? ''
@@ -52,6 +56,10 @@ export default function XSushi() {
         (chainId === ChainId.RINKEBY)
         ?
         xTABOO[ChainId.RINKEBY]?.address ?? ''
+        :
+        (chainId === ChainId.ROPSTEN)
+        ?
+        xTABOO[ChainId.ROPSTEN]?.address ?? ''
         :
         (chainId === ChainId.MAINNET)
         ?
