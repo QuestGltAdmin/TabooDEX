@@ -2,7 +2,7 @@ import { ChainId, Token } from 'quest-taboo-sdk'
 import { Tags, TokenInfo, TokenList } from '@uniswap/token-lists'
 
 import { AppState } from '../index'
-import DEFAULT_TOKEN_LIST from 'quest-switchswap-default-token-list'
+import DEFAULT_TOKEN_LIST from 'quest-tabooswap-default-token-list'
 import { UNSUPPORTED_LIST_URLS } from './../../constants/lists'
 import UNSUPPORTED_TOKEN_LIST from '../../constants/token-lists/sushiswap-v2-unsupported.tokenlist.json'
 import sortByListPriority from 'utils/listSort'
