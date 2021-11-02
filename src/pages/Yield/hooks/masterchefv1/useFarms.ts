@@ -6,7 +6,6 @@ import { POOL_DENY } from '../../../../constants'
 import { getAverageBlockTime } from 'apollo/getAverageBlockTime'
 import _ from 'lodash'
 import orderBy from 'lodash/orderBy'
-//import range from 'lodash/range'
 import sushiData from 'quest-switchswap-sushi-data'
 
 import { useActiveWeb3React } from '../../../../hooks/useActiveWeb3React'
@@ -53,6 +52,7 @@ const useFarms = () => {
             })
             .map((pool: any) => {
                 const pair = pairs.find((pair: any) => pair.id === pool.pair)
+                // console.log("SLP pair: ", pair);
                 const liquidityPosition = liquidityPositions.find(
                     (liquidityPosition: any) => liquidityPosition.pair.id === pair.id
                 )
@@ -98,7 +98,7 @@ const useFarms = () => {
         const sorted = orderBy(farms, ['pid'], ['desc'])
         return sorted
     }, [])
-
+    // console.log(farms,"farms")
     const fetchKMPFarms = useCallback(async () => {
         const results = await Promise.all([
             masterchef.query({
@@ -126,7 +126,7 @@ const useFarms = () => {
             })
             .map((pool: any) => {
                 const pair = kashiPairs.find((pair: any) => pair?.id === pool?.pair)
-
+                // console.log('Kashi pair:', pair)
 
                 const blocksPerHour = 3600 / Number(averageBlockTime)
                 const rewardPerBlock = pair?.rewardPerBlock

@@ -14,7 +14,13 @@ export default function APRCard() {
                 sushiData.sushi.priceUSD()
             ])
             const APR =
-                (((results[1][1].volumeUSD * 0.05) / results[0].totalSupply) * 365) / (results[0].ratio * results[2])
+            // (((results[1][1].volumeUSD * 0.05) / results[0].totalSupply) * 365) / (results[0].ratio * results[2])
+            (((results[1][1].volumeUSD * 0.05) / results[0].totalSupply) * 365) / (results[0].ratio * results[2])
+console.log("volusd ",results[1][1].volumeUSD)
+console.log("totalsupply ",results[0].totalSupply)
+console.log("ratio ",results[0].ratio)
+
+console.log("result ",results[0],results[1],results[2])
 
             setApr(APR)
         }

@@ -19,7 +19,7 @@ import { useActiveWeb3React } from 'hooks/useActiveWeb3React'
 import { useLingui } from '@lingui/react'
 import useMasterChefFarms from './hooks/masterchefv1/useFarms'
 import useMasterChefV2Farms from './hooks/masterchefv2/useFarms'
-import useMiniChefFarms from './hooks/minichef/useFarms'
+import useMiniChefFarms from './hooks/minichef/useFarms_'
 import useStakedPending from './hooks/portfolio/useStakedPending'
 import { useContext, useMemo } from 'react'
 
@@ -64,10 +64,8 @@ export default function Yield(): JSX.Element {
         () => v.map(tokens => ({ liquidityToken: toV2LiquidityToken(tokens), tokens })),
         [v]
     )
-    // console.log("all pairs",tokenPairsWithLiquidityTokens);
 
     const allPairs = usePairs(pairs.map(({ tokens }) => tokens))
-    // console.log("All Pairs ",allPairs);
     
     const liquidityTokens = useMemo(() => tokenPairsWithLiquidityTokens.map(tpwlt => tpwlt.liquidityToken), [
         tokenPairsWithLiquidityTokens
@@ -85,90 +83,7 @@ export default function Yield(): JSX.Element {
             ),
         [tokenPairsWithLiquidityTokens, v2PairsBalances]
     )
-    console.log("liquidity Tokens with balance..............",liquidityTokensWithBalances);
-    
-    const liquidityTokensWithBalances_= liquidityTokensWithBalances.filter((data:any)=>{
-        return data.liquidityToken.address== "0xc030de64a548c7353ca493dd6dba84843a7c11e2";
-    })
-
-    const masterChefContract = useMasterChefContract() // withSigner 
-    // number of farms
-    async function poolLen(){
-        let len= await masterChefContract?.poolLength();
-        return parseInt(len._hex)
-    }
-
-    // creating an object map for farms
-    const getPools= async (liquidityTokensWithBalances:any)=>{
-        let len= await poolLen();
-        let _data:any[]= [];
-        const newData= liquidityTokensWithBalances.filter(async (data:any)=>{
-            for(let i=0;i<len;i++){
-                let addr=  await  masterChefContract?.lpToken(i); 
-                if(data.liquidityToken.address==addr) _data.push(data);
-            } 
-        })
-        
-
-        _data.map((data:any)=>{
-            return {
-                ...data,
-                symbol:data.tokens[0].symbol + '-' + data.tokens[1].symbol,
-                name: data.tokens[0].name + '-' + data.tokens[1].name,
-                // pid: Number(pool.id),
-                pairAddress: data.liquidityToken.address,
-                // slpBalance: pool.balance,
-                // sushiRewardPerDay: rewardPerDay,
-                // liquidityPair: pair,
-                // roiPerBlock,
-                // roiPerHour,
-                // roiPerDay,
-                // roiPerMonth,
-                // roiPerYear,
-                // rewardPerThousand: 1 * roiPerDay * (1000 / sushiPrice),
-                // tvl: liquidityPosition?.liquidityTokenBalance
-                //     ? (pair.reserveUSD / pair.totalSupply) * liquidityPosition.liquidityTokenBalance
-                //     : 0.1
-            }
-        })
-        console.log("Promise",_data);
-        
-        return _data;
-    }
-
-    async function m(){
-        const data= await getPools(liquidityTokensWithBalances);
-        console.log("data with promise", data)
-        const newData_= data.map((_data:any)=>{
-            console.log("data", _data.liquidityToken.address);
-            return {
-                ..._data,
-                symbol:_data.tokens[0].symbol + '-' + _data.tokens[1].symbol,
-                name: _data.tokens[0].name + '-' + _data.tokens[1].name,
-                // pid: Number(pool.id),
-                pairAddress: _data.liquidityToken.address,
-                // slpBalance: pool.balance,
-                // sushiRewardPerDay: rewardPerDay,
-                // liquidityPair: pair,
-                // roiPerBlock,
-                // roiPerHour,
-                // roiPerDay,
-                // roiPerMonth,
-                // roiPerYear,
-                // rewardPerThousand: 1 * roiPerDay * (1000 / sushiPrice),
-                // tvl: liquidityPosition?.liquidityTokenBalance
-                //     ? (pair.reserveUSD / pair.totalSupply) * liquidityPosition.liquidityTokenBalance
-                //     : 0.1
-            }
-        })
-        return newData_;
-    }
-    async function c(){
-        const d= await m();
-        console.log("data",d)
-    }
-    c();
-    
+    console.log("liquidity Tokens with balance",liquidityTokensWithBalances);
 
     // Get Contracts
     const masterchefContract = useMasterChefContract()
@@ -233,6 +148,53 @@ export default function Yield(): JSX.Element {
                 : []
         )
     }, [masterchefv1, masterchefv1Positions, minichef, minichefPositions])
+
+    let farms_=[];
+    // Farms filtered
+    if(minichef && minichef.length>0){
+        farms_= liquidityTokensWithBalances.map((data:any)=>{
+        let pid=0;
+        for(let i=0;i<minichef.length ;i++){
+            if(data.liquidityToken.address==minichef[i]){
+                pid=pid + 1;
+                return {
+                    ...data,
+                    // contract: 'minichef',
+                    // type: 'SLP',
+                    pid,
+                    pairAddress: data.liquidityToken.address,
+                    tvl: 0,
+
+                    // pairSymbol: data.tokensymbol,
+                    // liquidityPair: {
+                    //     collateral: {
+                    //         id: pair?.collateral,
+                    //         symbol: pair?.collateralSymbol,
+                    //         decimals: pair?.collateralDecimals
+                    //     },
+                    //     asset: { id: pair?.asset, symbol: pair?.assetSymbol, decimals: pair?.assetDecimals }
+                    // },
+                    // sushiRewardPerDay: sushiRewardPerDay,
+                    // roiPerYear: pair?.roiPerYear,
+                    // totalAssetStaked: pair?.totalAssetStaked
+                    //     ? pair?.totalAssetStaked / Math.pow(10, pair?.assetDecimals)
+                    //     : 0,
+                    // tvl: pair?.balanceUSD ? pair?.balanceUSD : 0
+                }
+            }
+        }
+        
+    })
+    console.log("FF",farms_)
+    }
+    // final farm data
+    let allFarms_=[]
+    if(farms_ && farms_.length>0){
+        allFarms_= farms_.filter((data:any)=>{
+            return data!==undefined;
+        })
+    }
+
 
     // MasterChef v2
     const farms = allFarms
@@ -352,8 +314,8 @@ export default function Yield(): JSX.Element {
                                 } */}
                                     
                                     {/* FOLLOWING CODE IS FOR FARM */}
-                                    {liquidityTokensWithBalances && liquidityTokensWithBalances.length > 0 ? (
-                                        liquidityTokensWithBalances.map((farm, index) => {
+                                    {allFarms_ && allFarms_.length > 0 ? (
+                                        allFarms_.map((farm, index) => {
                                             return <LiquidityPosition key={index} farm={farm} index={index} />
                                         })
                                     ) : (

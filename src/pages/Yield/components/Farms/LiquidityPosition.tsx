@@ -39,7 +39,7 @@ const LiquidityPosition = (props:LiquidiPositionProps) => {
                             {props.farm && props.farm.contract === 'masterchefv2' ? 'SUSHI & ALCX' : 'SUSHI'}
                         </div>
                         <div className="text-gray-500 text-sm sm:text-base text-right">
-                            {formattedNum(props.farm.tvl, true)}
+                            {/* {formattedNum(props.farm.tvl, true)} */}
                         </div>
                         <div className="font-semibold text-sm sm:text-base text-right">
                             {props.farm.roiPerYear > 100 ? '10000%+' : formattedPercent(props.farm.roiPerYear * 100)}
@@ -106,7 +106,7 @@ const LiquidityPosition = (props:LiquidiPositionProps) => {
                                 {props.farm  && (
                                     <>
                                         <div className="text-gray-500 text-right font-semibold text-sm sm:text-sm">
-                                            {formattedNum(props.farm.sushiRewardPerDay)} SUSHI
+                                            {formattedNum(props.farm.sushiRewardPerDay)} TABOO
                                         </div>
                                         <div className="text-gray-500 text-right text-xs">per day</div>
                                     </>
@@ -115,7 +115,7 @@ const LiquidityPosition = (props:LiquidiPositionProps) => {
                         </div>
                         <div className="md:col-span-1 flex justify-end items-center">
                             <div>
-                                <div className="text-right">{formattedNum(props.farm.tvl, true)} </div>
+                                {/* <div className="text-right">{formattedNum(props.farm.tvl, true)} </div> */}
                                 <div className="text-gray-500 text-right font-semibold text-sm sm:text-sm">
                                     {formattedNum(props.farm.slpBalance / 1e18, false)} SLP
                                 </div>

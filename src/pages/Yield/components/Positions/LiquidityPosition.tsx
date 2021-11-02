@@ -37,7 +37,7 @@ const LiquidityPosition = ({ farm }: any) => {
                         <div className="flex justify-end items-center">
                             <div>
                                 <div className="text-right">{formattedNum(farm.pendingToken)} </div>
-                                <div className="text-secondary text-right">SUSHI</div>
+                                <div className="text-secondary text-right">TABOO </div>
                             </div>
                         </div>
                     </div>

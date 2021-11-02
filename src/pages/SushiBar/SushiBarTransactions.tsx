@@ -4,7 +4,7 @@ import BalanceCard from './BalanceCard'
 import { Button } from '../../components'
 import { ChevronLeft } from 'react-feather'
 import { ChainId } from 'quest-taboo-sdk'
-import { SUSHI, XSUSHI } from '../../constants'
+import { SUSHI, XSUSHI, xTABOO ,TABOO} from '../../constants'
 import useTokenBalance from '../../hooks/useTokenBalance'
 import { useHistory } from 'react-router-dom'
 import TransactionsPanel from './TransactionsPanel'
@@ -17,8 +17,8 @@ const mock = {
 export default function SushiBarTransactions() {
     const theme = useContext(ThemeContext)
 
-    const sushiBalance = useTokenBalance(SUSHI[ChainId.MAINNET]?.address ?? '')
-    const xSushiBalance = useTokenBalance(XSUSHI?.address ?? '')
+    const sushiBalance = useTokenBalance(TABOO[ChainId.ROPSTEN]?.address ?? '')
+    const xSushiBalance = useTokenBalance(xTABOO[ChainId.ROPSTEN]?.address ?? '')
 
     const history = useHistory()
 
@@ -52,11 +52,11 @@ export default function SushiBarTransactions() {
                     <div className="hidden md:flex justify-between text-caption mt-4">
                         <div className="flex items-center">
                             <p className="text-primary font-bold">Total gain:&nbsp;</p>
-                            <p className="text-high-emphesis font-bold">{`${mock.totalGain} SUSHI`}</p>
+                            <p className="text-high-emphesis font-bold">{`${mock.totalGain} TABOO`}</p>
                         </div>
                         <div className="flex items-center">
                             <p className="text-primary">Time weighted average balance staked:&nbsp;</p>
-                            <p className="text-high-emphesis font-bold">{`${mock.avgBalStaked} SUSHI`}</p>
+                            <p className="text-high-emphesis font-bold">{`${mock.avgBalStaked} TABOO`}</p>
                         </div>
                     </div>
                 </div>
