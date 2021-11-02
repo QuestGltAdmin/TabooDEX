@@ -63,7 +63,7 @@ export default function InputGroup({
 
     const [approvalState, approve] = useApproveCallback(
         tryParseAmount(depositValue, new Token(chainId || 1, pairAddressChecksum, balance.decimals, pairSymbol, '')),
-        '0x0769fd68dFb93167989C6f7254cd0D766Fb2841F' //miniChef on Matic
+        '0x97925566b8650E2Df915e4AC730Da1960a7CC0a2' //miniChef on Matic
     )
     //console.log('Approval:', approvalState, ApprovalState.NOT_APPROVED)
 

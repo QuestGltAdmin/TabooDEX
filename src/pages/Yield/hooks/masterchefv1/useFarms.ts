@@ -24,12 +24,13 @@ const useFarms = () => {
             }),
             exchange.query({
                 query: liquidityPositionSubsetQuery,
-                variables: { user: '0xc2edad668740f1aa35e4d8f227fb8e17dca888cd' }
+                variables: { user: '0x574305C0C24e1C29AdEEF06C3FbF50F84D60d406' } // earlier it was 0xEF0881eC094552b2e128Cf945EF17a6752B4Ec5d
             }),
             getAverageBlockTime(),
             sushiData.sushi.priceUSD()
         ])
         const pools = results[0]?.data.pools
+        console.log("pools",pools)
         const pairAddresses = pools
             .map((pool: any) => {
                 return pool.pair
@@ -61,7 +62,7 @@ const useFarms = () => {
                 const reserveUSD = pair.reserveUSD > 0 ? pair.reserveUSD : 0.1
                 const balanceUSD = (balance / Number(totalSupply)) * Number(reserveUSD)
                 const rewardPerBlock =
-                    ((pool.allocPoint / pool.owner.totalAllocPoint) * pool.owner.sushiPerBlock) / 1e18
+                    ((pool.allocPoint / pool.owner.totalAllocPoint) * pool.owner.tokenPerBlock) / 1e18
 
                 const roiPerBlock = (rewardPerBlock * sushiPrice) / balanceUSD
                 const roiPerHour = roiPerBlock * blocksPerHour
@@ -125,7 +126,7 @@ const useFarms = () => {
             })
             .map((pool: any) => {
                 const pair = kashiPairs.find((pair: any) => pair?.id === pool?.pair)
-                console.log('pair:', pair)
+
 
                 const blocksPerHour = 3600 / Number(averageBlockTime)
                 const rewardPerBlock = pair?.rewardPerBlock
@@ -163,7 +164,7 @@ const useFarms = () => {
 
     useEffect(() => {
         const fetchData = async () => {
-            if (chainId === ChainId.MAINNET || !account) {
+            if (chainId === ChainId.ROPSTEN || !account) {
                 const results = await Promise.all([fetchSLPFarms(), fetchKMPFarms()])
                 const combined = _.concat(results[0], results[1])
                 const sorted = orderBy(combined, ['pid'], ['desc'])

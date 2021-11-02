@@ -3,7 +3,7 @@
 		"inputs": [
 			{
 				"internalType": "contract IERC20",
-				"name": "_radio",
+				"name": "_taboo",
 				"type": "address"
 			}
 		],
@@ -229,7 +229,7 @@
 	},
 	{
 		"inputs": [],
-		"name": "radio",
+		"name": "taboo",
 		"outputs": [
 			{
 				"internalType": "contract IERC20",

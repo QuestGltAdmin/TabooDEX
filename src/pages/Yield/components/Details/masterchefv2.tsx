@@ -64,7 +64,7 @@ export default function InputGroup({
 
     const [approvalState, approve] = useApproveCallback(
         tryParseAmount(depositValue, new Token(chainId || 1, pairAddressChecksum, balance.decimals, pairSymbol, '')),
-        '0xEF0881eC094552b2e128Cf945EF17a6752B4Ec5d' //masterchefv2 on mainnet
+        '0xf5158bD8D5C4A66c3c1B40514A91373aEEE06e2b' //masterchefv2 on RInkeby
     )
     //console.log('Approval:', approvalState, ApprovalState.NOT_APPROVED)
 
@@ -212,7 +212,7 @@ export default function InputGroup({
                     </div>
                 </div>
                 <div className="grid grid-cols-1 gap-4 px-4 sm:grid-cols-2">
-                    {type === 'SLP' && (
+                    {type === 'LP' && (
                         <>
                             <Button
                                 color="default"

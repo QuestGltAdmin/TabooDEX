@@ -31,7 +31,7 @@ const useFarms = () => {
             }),
             exchange_matic.query({
                 query: liquidityPositionSubsetQuery,
-                variables: { user: String('0x0769fd68dFb93167989C6f7254cd0D766Fb2841F').toLowerCase() } //minichef
+                variables: { user: String('0x97925566b8650E2Df915e4AC730Da1960a7CC0a2').toLowerCase() } //minichef
             }),
             sushiData.sushi.priceUSD(),
             exchange_matic.query({
@@ -96,10 +96,10 @@ const useFarms = () => {
                 const balance = Number(pool.slpBalance / 1e18)
                 const balanceUSD = (balance / Number(pair.totalSupply)) * Number(pair.reserveUSD)
 
-                const rewardPerSecond = ((pool.allocPoint / totalAllocPoint) * pool.miniChef.sushiPerSecond) / 1e18
+                const rewardPerSecond = ((pool.allocPoint / totalAllocPoint) * pool.miniChef.tokenPerSecond) / 1e18
                 const rewardPerDay = rewardPerSecond * 86400
 
-                //console.log('pool:', pool.allocPoint, totalAllocPoint, pool.miniChef.sushiPerSecond)
+                //console.log('pool:', pool.allocPoint, totalAllocPoint, pool.miniChef.tokenPerSecond)
 
                 const secondaryRewardPerSecond =
                     ((pool.allocPoint / totalAllocPoint) * pool.rewarder.rewardPerSecond) / 1e18
@@ -172,7 +172,7 @@ const useFarms = () => {
     }, [chainId])
 
     useEffect(() => {
-        if (chainId === ChainId.MATIC) {
+        if (chainId === ChainId.ROPSTEN) {
             fetchAllFarms()
         } else {
             setFarms([])

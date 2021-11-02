@@ -32,7 +32,7 @@ export const SUSHI: ChainTokenMap = {
     ),
     [ChainId.ROPSTEN]: new Token(
         ChainId.ROPSTEN,
-        '0x0769fd68dFb93167989C6f7254cd0D766Fb2841F',
+        '0x1be28adf4ee250cbc9c6c80f9caac378085a440f',
         18,
         'SUSHI',
         'SushiToken'

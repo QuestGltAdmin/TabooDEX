@@ -13,7 +13,7 @@
 			},
 			{
 				"internalType": "address",
-				"name": "_radio",
+				"name": "_taboo",
 				"type": "address"
 			},
 			{
@@ -80,7 +80,7 @@
 			{
 				"indexed": false,
 				"internalType": "uint256",
-				"name": "amountRADIO",
+				"name": "amountTABOO",
 				"type": "uint256"
 			}
 		],

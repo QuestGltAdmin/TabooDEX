@@ -20,10 +20,10 @@ export function useStaked(contract: Contract | null | undefined) {
         [numberOfPools, account]
     )
 
-    const pendingSushi = useSingleContractMultipleData(contract, 'pendingSushi', args)
+    const pendingToken = useSingleContractMultipleData(contract, 'pendingToken', args)
     const userInfo = useSingleContractMultipleData(contract, 'userInfo', args)
 
-    return useMemo(() => [pendingSushi, userInfo], [pendingSushi, userInfo])
+    return useMemo(() => [pendingToken, userInfo], [pendingToken, userInfo])
 }
 
 export default useStaked

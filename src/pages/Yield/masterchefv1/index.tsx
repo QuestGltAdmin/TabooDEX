@@ -262,7 +262,7 @@ const UserBalance = ({ farm }: any) => {
                         </div>
                         <div className="flex justify-end items-center">
                             <div>
-                                <div className="text-right">{formattedNum(farm.pendingSushi)} </div>
+                                <div className="text-right">{formattedNum(farm.pendingToken)} </div>
                                 <div className="text-secondary text-right">APE</div>
                             </div>
                         </div>
@@ -307,7 +307,7 @@ const UserBalance = ({ farm }: any) => {
                         </div>
                         <div className="flex justify-end items-center">
                             <div>
-                                <div className="text-right">{formattedNum(farm.pendingSushi)} </div>
+                                <div className="text-right">{formattedNum(farm.pendingToken)} </div>
                                 <div className="text-secondary text-right">APE</div>
                             </div>
                         </div>

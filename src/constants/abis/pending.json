@@ -20,7 +20,7 @@
                     { "internalType": "uint256", "name": "pid", "type": "uint256" },
                     { "internalType": "address", "name": "lpToken", "type": "address" },
                     { "internalType": "uint256", "name": "allocPoint", "type": "uint256" },
-                    { "internalType": "uint256", "name": "pendingSushi", "type": "uint256" }
+                    { "internalType": "uint256", "name": "pendingToken", "type": "uint256" }
                 ],
                 "internalType": "struct BoringSushiPending.PoolInfo[]",
                 "name": "",

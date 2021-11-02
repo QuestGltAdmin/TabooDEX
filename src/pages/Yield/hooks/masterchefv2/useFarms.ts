@@ -20,7 +20,7 @@ import { useBoringHelperContract } from 'hooks/useContract'
 //import { resetIdCounter } from 'react-tabs'
 //import { apys } from '@lufycz/sushi-data/dist/sushi/queries/masterchef'
 
-// Todo: Rewrite in terms of web3 as opposed to subgraph
+// Todo: Rewrite in terms of web3 as opposed to subgraph <---------------------------
 const useFarms = () => {
     const [farms, setFarms] = useState<any | undefined>()
     const { account, chainId } = useActiveWeb3React()
@@ -33,7 +33,7 @@ const useFarms = () => {
             }),
             exchange.query({
                 query: liquidityPositionSubsetQuery,
-                variables: { user: String('0xEF0881eC094552b2e128Cf945EF17a6752B4Ec5d').toLowerCase() } //masterchefv2
+                variables: { user: String('0xf5158bD8D5C4A66c3c1B40514A91373aEEE06e2b').toLowerCase() } //masterchefv2 contract rinkeby
             }),
             sushiData.sushi.priceUSD(),
             exchange.query({
@@ -45,8 +45,6 @@ const useFarms = () => {
         ])
 
         const pools = results[0]?.data.pools
-
-        console.log('mcv2_pools:', pools)
         const pairAddresses = pools
             .map((pool: any) => {
                 return pool.pair
@@ -74,14 +72,16 @@ const useFarms = () => {
         const liquidityPositions = results[1]?.data.liquidityPositions
         const sushiPrice = results[2]
         const pairs = pairsQuery?.data.pairs
+        console.log("pairs: ", pairs);
         const ethPrice = results[4]
         const alcxPrice = results[3].data.token.derivedETH * ethPrice
         const averageBlockTime = results[5]
-
+        console.log("These are pools: ",pools);
         const farms = pools
             .filter((pool: any) => {
                 //console.log(KASHI_PAIRS.includes(Number(pool.id)), pool, Number(pool.id))
-                //console.log(pool.id, Number(pool.miniChef.totalAllocPoint) > 0)
+                // console.log(pool.id, Number(pool.miniChef.totalAllocPoint) > 0)
+
                 return pairs.find((pair: any) => pair?.id === pool?.pair) && ['0'].includes(pool?.id)
                 // && Number(pool.miniChef.totalAllocPoint) > 0
                 // &&!['4'].includes(pool?.id) // manual filter for now
@@ -98,9 +98,9 @@ const useFarms = () => {
                 const balance = Number(pool.slpBalance / 1e18)
                 const balanceUSD = (balance / Number(pair.totalSupply)) * Number(pair.reserveUSD)
 
-                const sushiPerBlock = 18.6
+                const tokenPerBlock = 18.6
 
-                const rewardPerBlock = (pool.allocPoint / 26480) * sushiPerBlock
+                const rewardPerBlock = (pool.allocPoint / 26480) * tokenPerBlock
                 const secondaryRewardPerBlock = 217544236043011000 / 1e18
 
                 const blocksPerHour = 3600 / Number(averageBlockTime)
@@ -143,7 +143,7 @@ const useFarms = () => {
                 }
             })
 
-        //console.log('farms:', farms)
+        console.log('these are farms:', farms)
         const sorted = orderBy(farms, ['pid'], ['desc'])
 
         const pids = sorted.map(pool => {
@@ -153,7 +153,7 @@ const useFarms = () => {
     }, [chainId])
 
     useEffect(() => {
-        if (chainId === ChainId.MAINNET) {
+        if (chainId === ChainId.ROPSTEN) {
             fetchAllFarms()
         } else {
             setFarms([])

@@ -69,6 +69,8 @@ function Routes(): JSX.Element {
             )}
             {chainId === ChainId.MAINNET && <Route exact strict path="/yield" component={Yield} />}
             {chainId === ChainId.MATIC && <Route exact strict path="/yield" component={Yield} />}
+            {chainId === ChainId.ROPSTEN && <Route exact strict path="/yield" component={Yield} />}
+
             {/* {chainId === ChainId.MAINNET && (
                 <Route exact strict path="/yield/debug/:address" component={MasterChefV1Debug} />
             )} */}

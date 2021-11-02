@@ -18,7 +18,7 @@ export function useAllPendingSushi(): number {
         [numberOfPools, account]
     )
 
-    const data = useSingleContractMultipleData(miniChef, 'pendingSushi', args)
+    const data = useSingleContractMultipleData(miniChef, 'pendingToken', args)
 
     return useMemo(
         () =>

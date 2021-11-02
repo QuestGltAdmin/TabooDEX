@@ -2,9 +2,10 @@ import { Card, CardHeader, Search } from './components'
 import { ChevronDown, ChevronUp } from 'react-feather'
 import { Header, KashiLending, LiquidityPosition } from './components/Farms'
 import React, { useEffect, useState } from 'react'
-import { formattedNum, formattedPercent } from '../../utils'
+// import { formattedNum, formattedPercent } from '../../utils'
 import { useFuse, useSortableData } from 'hooks'
 import { useMasterChefContract, useMiniChefV2Contract } from '../../hooks/useContract'
+import { toV2LiquidityToken, useTrackedTokenPairs } from '../../state/user/hooks'
 
 import { ChainId } from 'quest-taboo-sdk'
 import { SimpleDots as Dots } from 'kashi/components'
@@ -20,6 +21,17 @@ import useMasterChefFarms from './hooks/masterchefv1/useFarms'
 import useMasterChefV2Farms from './hooks/masterchefv2/useFarms'
 import useMiniChefFarms from './hooks/minichef/useFarms'
 import useStakedPending from './hooks/portfolio/useStakedPending'
+import { useContext, useMemo } from 'react'
+
+import { useTokenBalancesWithLoadingIndicator } from '../../state/wallet/hooks'
+import { usePairs } from '../../data/Reserves'
+
+
+import { formattedNum, isAddressString, isWETH } from 'utils'   // for token balances
+// useMasterCHef imports
+import { ethers } from 'ethers'
+import { useCallback } from 'react'
+import { useTransactionAdder } from '../../state/transactions/hooks'
 
 export const FixedHeightRow = styled(RowBetween)`
     height: 24px;
@@ -38,9 +50,125 @@ export default function Yield(): JSX.Element {
         masterchefv2 ? masterchefv2 : [],
         minichef ? minichef : [],
         masterchefv1 ? masterchefv1 : []
+    ) 
+
+    const trackedTokenPairs = useTrackedTokenPairs()    // It's an object of objects
+    const val=Object.values(trackedTokenPairs);
+    const v= Object.values(val);
+
+    const pairs= useMemo(
+        ()=>v.map(tokens=>({tokens})),
+        [v]
+    )    
+    const tokenPairsWithLiquidityTokens = useMemo(
+        () => v.map(tokens => ({ liquidityToken: toV2LiquidityToken(tokens), tokens })),
+        [v]
+    )
+    // console.log("all pairs",tokenPairsWithLiquidityTokens);
+
+    const allPairs = usePairs(pairs.map(({ tokens }) => tokens))
+    // console.log("All Pairs ",allPairs);
+    
+    const liquidityTokens = useMemo(() => tokenPairsWithLiquidityTokens.map(tpwlt => tpwlt.liquidityToken), [
+        tokenPairsWithLiquidityTokens
+    ])
+    const [v2PairsBalances, fetchingV2PairBalances] = useTokenBalancesWithLoadingIndicator(
+        account ?? undefined,
+        liquidityTokens
     )
 
-    console.log('masterchefv2:', masterchefv2)
+    // fetch the reserves for all V2 pools in which the user has a balance
+    const liquidityTokensWithBalances = useMemo(
+        () =>
+            tokenPairsWithLiquidityTokens.filter(({ liquidityToken }) =>
+                v2PairsBalances[liquidityToken.address]
+            ),
+        [tokenPairsWithLiquidityTokens, v2PairsBalances]
+    )
+    console.log("liquidity Tokens with balance..............",liquidityTokensWithBalances);
+    
+    const liquidityTokensWithBalances_= liquidityTokensWithBalances.filter((data:any)=>{
+        return data.liquidityToken.address== "0xc030de64a548c7353ca493dd6dba84843a7c11e2";
+    })
+
+    const masterChefContract = useMasterChefContract() // withSigner 
+    // number of farms
+    async function poolLen(){
+        let len= await masterChefContract?.poolLength();
+        return parseInt(len._hex)
+    }
+
+    // creating an object map for farms
+    const getPools= async (liquidityTokensWithBalances:any)=>{
+        let len= await poolLen();
+        let _data:any[]= [];
+        const newData= liquidityTokensWithBalances.filter(async (data:any)=>{
+            for(let i=0;i<len;i++){
+                let addr=  await  masterChefContract?.lpToken(i); 
+                if(data.liquidityToken.address==addr) _data.push(data);
+            } 
+        })
+        
+
+        _data.map((data:any)=>{
+            return {
+                ...data,
+                symbol:data.tokens[0].symbol + '-' + data.tokens[1].symbol,
+                name: data.tokens[0].name + '-' + data.tokens[1].name,
+                // pid: Number(pool.id),
+                pairAddress: data.liquidityToken.address,
+                // slpBalance: pool.balance,
+                // sushiRewardPerDay: rewardPerDay,
+                // liquidityPair: pair,
+                // roiPerBlock,
+                // roiPerHour,
+                // roiPerDay,
+                // roiPerMonth,
+                // roiPerYear,
+                // rewardPerThousand: 1 * roiPerDay * (1000 / sushiPrice),
+                // tvl: liquidityPosition?.liquidityTokenBalance
+                //     ? (pair.reserveUSD / pair.totalSupply) * liquidityPosition.liquidityTokenBalance
+                //     : 0.1
+            }
+        })
+        console.log("Promise",_data);
+        
+        return _data;
+    }
+
+    async function m(){
+        const data= await getPools(liquidityTokensWithBalances);
+        console.log("data with promise", data)
+        const newData_= data.map((_data:any)=>{
+            console.log("data", _data.liquidityToken.address);
+            return {
+                ..._data,
+                symbol:_data.tokens[0].symbol + '-' + _data.tokens[1].symbol,
+                name: _data.tokens[0].name + '-' + _data.tokens[1].name,
+                // pid: Number(pool.id),
+                pairAddress: _data.liquidityToken.address,
+                // slpBalance: pool.balance,
+                // sushiRewardPerDay: rewardPerDay,
+                // liquidityPair: pair,
+                // roiPerBlock,
+                // roiPerHour,
+                // roiPerDay,
+                // roiPerMonth,
+                // roiPerYear,
+                // rewardPerThousand: 1 * roiPerDay * (1000 / sushiPrice),
+                // tvl: liquidityPosition?.liquidityTokenBalance
+                //     ? (pair.reserveUSD / pair.totalSupply) * liquidityPosition.liquidityTokenBalance
+                //     : 0.1
+            }
+        })
+        return newData_;
+    }
+    async function c(){
+        const d= await m();
+        console.log("data",d)
+    }
+    c();
+    
 
     // Get Contracts
     const masterchefContract = useMasterChefContract()
@@ -120,7 +248,6 @@ export default function Yield(): JSX.Element {
     // Sorting Setup
     const { items, requestSort, sortConfig } = useSortableData(flattenSearchResults)
 
-    console.log('term:', term)
 
     return (
         <>
@@ -170,13 +297,13 @@ export default function Yield(): JSX.Element {
                                         <div className="flex-col space-y-2">
                                             {portfolio && portfolio.length > 0 ? (
                                                 portfolio.map((farm: any, i: number) => {
-                                                    console.log('portfolio farm:', farm, portfolio)
                                                     if (farm.type === 'KMP') {
                                                         return <KashiLending key={farm.address + '_' + i} farm={farm} />
                                                     } else if (farm.type === 'SLP') {
                                                         return (
                                                             <LiquidityPosition
                                                                 key={farm.address + '_' + i}
+                                                                index={farm.address}
                                                                 farm={farm}
                                                             />
                                                         )
@@ -206,15 +333,28 @@ export default function Yield(): JSX.Element {
                             <>
                                 <Header sortConfig={sortConfig} requestSort={requestSort} />
                                 <div className="flex-col space-y-2">
-                                    {items && items.length > 0 ? (
-                                        items.map((farm: any, i: number) => {
-                                            if (farm.type === 'KMP') {
-                                                return <KashiLending key={farm.address + '_' + i} farm={farm} />
-                                            } else if (farm.type === 'SLP') {
-                                                return <LiquidityPosition key={farm.address + '_' + i} farm={farm} />
-                                            } else {
-                                                return null
-                                            }
+
+                                {/* { TEST CODE
+                                    liquidityTokensWithBalances.map(list =>{
+                                        return(
+                                            <li key={list.liquidityToken.decimals}>
+                                                {list.liquidityToken.address} {list.tokens[0].symbol}/{list.tokens[1].symbol}
+                                            </li>
+                                        )
+                                        
+                                        // return (
+                                        //     <LiquidityPosition
+                                        //         key={list.liquidityToken.address}
+                                        //         farm={list}
+                                        //     />
+                                        // )
+                                    })
+                                } */}
+                                    
+                                    {/* FOLLOWING CODE IS FOR FARM */}
+                                    {liquidityTokensWithBalances && liquidityTokensWithBalances.length > 0 ? (
+                                        liquidityTokensWithBalances.map((farm, index) => {
+                                            return <LiquidityPosition key={index} farm={farm} index={index} />
                                         })
                                     ) : (
                                         <>
@@ -237,7 +377,7 @@ export default function Yield(): JSX.Element {
                                     {items && items.length > 0 ? (
                                         items.map((farm: any, i: number) => {
                                             if (farm.type === 'SLP') {
-                                                return <LiquidityPosition key={farm.address + '_' + i} farm={farm} />
+                                                return <LiquidityPosition key={farm.address + '_' + i} index={farm.address}  farm={farm} />
                                             } else {
                                                 return null
                                             }
@@ -289,7 +429,7 @@ export default function Yield(): JSX.Element {
                                     {items && items.length > 0 ? (
                                         items.map((farm: any, i: number) => {
                                             if (farm.type === 'SLP' && farm.contract === 'masterchefv2') {
-                                                return <LiquidityPosition key={farm.address + '_' + i} farm={farm} />
+                                                return <LiquidityPosition key={farm.address + '_' + i} index={farm.address} farm={farm} />
                                             } else {
                                                 return null
                                             }

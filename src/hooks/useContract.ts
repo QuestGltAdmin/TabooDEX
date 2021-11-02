@@ -117,6 +117,8 @@ export function useENSRegistrarContract(withSignerIfPossible?: boolean): Contrac
             case ChainId.MAINNET:
             case ChainId.GÖRLI:
             case ChainId.ROPSTEN:
+                address = '0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e'
+                break
             case ChainId.RINKEBY:
                 address = '0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e'
                 break
@@ -180,8 +182,8 @@ export function useMasterChefV2Contract(withSignerIfPossible?: boolean): Contrac
     let address: string | undefined
     if (chainId) {
         switch (chainId) {
-            case ChainId.MAINNET:
-                address = '0xEF0881eC094552b2e128Cf945EF17a6752B4Ec5d'
+            case ChainId.ROPSTEN:  // earlier it was MAINNET
+                address = '0x97925566b8650E2Df915e4AC730Da1960a7CC0a2' // This was placed earlier 0xEF0881eC094552b2e128Cf945EF17a6752B4Ec5d
                 break
         }
     }
@@ -193,8 +195,8 @@ export function useMiniChefV2Contract(withSignerIfPossible?: boolean): Contract 
     let address: string | undefined
     if (chainId) {
         switch (chainId) {
-            case ChainId.MATIC:
-                address = '0x0769fd68dFb93167989C6f7254cd0D766Fb2841F'
+            case ChainId.ROPSTEN:
+                address = '0x97925566b8650E2Df915e4AC730Da1960a7CC0a2'
                 break
         }
     }

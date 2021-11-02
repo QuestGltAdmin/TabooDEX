@@ -59,12 +59,12 @@ export default function InputGroup({
 
     const [approvalState, approve] = useApproveCallback(
         tryParseAmount(depositValue, new Token(chainId || 1, pairAddressChecksum, balance.decimals, pairSymbol, '')),
-        MASTERCHEF_ADDRESS[1]
+        "0x97925566b8650E2Df915e4AC730Da1960a7CC0a2"
     )
 
     const { deposit, withdraw, harvest } = useMasterChef()
 
-    //console.log('depositValue:', depositValue)
+    console.log('depositValue:', depositValue)
 
     return (
         <>

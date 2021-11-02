@@ -28,18 +28,20 @@ const useFarms = () => {
             exchange.query({
                 // results[1]
                 query: liquidityPositionSubsetQuery,
-                variables: { user: '0xc2edad668740f1aa35e4d8f227fb8e17dca888cd' }
+                variables: { user: '0x574305C0C24e1C29AdEEF06C3FbF50F84D60d406' }
             }),
             getAverageBlockTime(), // results[2]
             sushiData.sushi.priceUSD(), // results[3]
             sushiData.bentobox.kashiStakedInfo() //results[4]
         ])
         const pools = results[0]?.data.pools
+        console.log("Pools from userFarms", pools)
         const pairAddresses = pools
             .map((pool: any) => {
                 return pool.pair
             })
             .sort()
+        console.log("Pair Address", pairAddresses)
         const pairsQuery = await exchange.query({
             query: pairSubsetQuery,
             variables: { pairAddresses }
@@ -108,7 +110,7 @@ const useFarms = () => {
                     const reserveUSD = pair.reserveUSD > 0 ? pair.reserveUSD : 0.1
                     const balanceUSD = (balance / Number(totalSupply)) * Number(reserveUSD)
                     const rewardPerBlock =
-                        ((pool.allocPoint / pool.owner.totalAllocPoint) * pool.owner.sushiPerBlock) / 1e18
+                        ((pool.allocPoint / pool.owner.totalAllocPoint) * pool.owner.tokenPerBlock) / 1e18
                     const roiPerBlock = (rewardPerBlock * sushiPrice) / balanceUSD
                     const roiPerHour = roiPerBlock * blocksPerHour
                     const roiPerDay = roiPerHour * 24
@@ -198,7 +200,7 @@ const useFarms = () => {
                         type: farmDetails.type, // KMP or SLP
                         depositedLP: deposited,
                         depositedUSD: depositedUSD,
-                        pendingSushi: pending
+                        pendingToken: pending
                     }
                 })
             setFarms({ farms: sorted, userFarms: userFarms })

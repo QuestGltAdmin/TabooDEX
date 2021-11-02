@@ -57,10 +57,10 @@ const useMasterChefV2 = () => {
                 console.log('harvest:', pid, account)
                 console.log({ masterChefV2Contract })
 
-                const pendingSushi = await masterChefV2Contract?.pendingSushi(pid, account)
+                const pendingToken = await masterChefV2Contract?.pendingToken(pid, account)
                 const balanceOf = await sushiTokenContract?.balanceOf(masterChefV2Contract?.address)
 
-                const tx = pendingSushi.gt(balanceOf)
+                const tx = pendingToken.gt(balanceOf)
                     ? await masterChefV2Contract?.batch(
                           [
                               masterChefV2Contract.interface.encodeFunctionData('harvestFromMasterChef'),
