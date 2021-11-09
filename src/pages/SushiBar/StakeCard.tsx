@@ -13,6 +13,9 @@ import useSushiBar from '../../hooks/useSushiBar'
 import TransactionFailedModal from './TransactionFailedModal'
 import { Button, Dots } from '../../components'
 import { t } from '@lingui/macro'
+//staking ratio
+import {useTotalTabooSupply} from '../../data/TotalSupplyTaboo'
+import {useTotalXTabooSupply} from '../../data/TotalSupplyXTaboo'
 
 import sushiData from 'quest-switchswap-sushi-data'
 import { useLingui } from '@lingui/react'
@@ -60,6 +63,23 @@ export default function StakeCard({ sushiBalance, xSushiBalance }: StakeCardProp
     const { account, chainId } = useActiveWeb3React()
     
     const { allowance, enter, leave } = useSushiBar()
+
+    // Staking ratio
+    const tabooSupply= useTotalTabooSupply();
+    const xTabooSupply= useTotalXTabooSupply()
+    let _tabooSupply:any;
+    if(tabooSupply){
+        console.log("ts",tabooSupply)
+        _tabooSupply= tabooSupply._hex;
+    }
+
+    let _xTabooSupply:any;
+    if(xTabooSupply){
+        console.log("xts",xTabooSupply)
+        _xTabooSupply= xTabooSupply._hex;
+    }
+    let ratio= _tabooSupply/_xTabooSupply;
+    console.log("ratio", ratio)
 
     const [exchangeRate, setExchangeRate] = useState<any>()
     useEffect(() => {
@@ -207,7 +227,7 @@ export default function StakeCard({ sushiBalance, xSushiBalance }: StakeCardProp
                         {activeTab === 0 ? i18n._(t`Stake TABOO`) : i18n._(t`Unstake`)}
                     </p>
                     <div className="border-gradient-r-pink-red-light-brown-dark-pink-red border-transparent border-solid border rounded-3xl px-4 md:px-3.5 py-1.5 md:py-0.5 text-high-emphesis text-xs font-medium md:text-caption md:font-normal">
-                        {`1 xTABOO = ${xSushiPerSushi.toFixed(4)} TABOO`}
+                        {`1 xTABOO = ${ratio.toFixed(4)} TABOO`}
                     </div>
                 </div>
 

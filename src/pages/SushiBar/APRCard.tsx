@@ -2,10 +2,37 @@ import React, { useEffect, useState } from 'react'
 import sushiData from 'quest-switchswap-sushi-data'
 import { t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
+import {useTotalTabooSupply} from '../../data/TotalSupplyTaboo'
+import {useTotalXTabooSupply} from '../../data/TotalSupplyXTaboo'
+import { useSushiBarContract, useSushiContract } from '../../hooks/useContract'
 
 export default function APRCard() {
+
     const { i18n } = useLingui()
     const [Apr, setApr] = useState<any>()
+    const tabooSupply= useTotalTabooSupply();
+    const xTabooSupply= useTotalXTabooSupply()
+    let _tabooSupply:any;
+    if(tabooSupply){
+        console.log("ts",tabooSupply)
+        _tabooSupply= tabooSupply._hex;
+    }
+
+    let _xTabooSupply:any;
+    if(xTabooSupply){
+        console.log("xts",xTabooSupply)
+        _xTabooSupply= xTabooSupply._hex;
+    }
+
+    console.log("ratio", _tabooSupply/_xTabooSupply);
+    
+    // const tabooSupply= parseInt(useTotalTabooSupply()._hex);
+
+    // console.log("xTaboo", parseInt(useTotalXTabooSupply()._hex))
+    // const xTabooSupply=parseInt(useTotalXTabooSupply()._hex)
+
+
+
     useEffect(() => {
         const fetchData = async () => {
             const results = await Promise.all([
@@ -14,13 +41,8 @@ export default function APRCard() {
                 sushiData.sushi.priceUSD()
             ])
             const APR =
-            // (((results[1][1].volumeUSD * 0.05) / results[0].totalSupply) * 365) / (results[0].ratio * results[2])
-            (((results[1][1].volumeUSD * 0.05) / results[0].totalSupply) * 365) / (results[0].ratio * results[2])
-console.log("volusd ",results[1][1].volumeUSD)
-console.log("totalsupply ",results[0].totalSupply)
-console.log("ratio ",results[0].ratio)
-
-console.log("result ",results[0],results[1],results[2])
+                (((results[1][1].volumeUSD * 0.05) / _xTabooSupply) * 365) / ((_tabooSupply/_xTabooSupply) * results[2])
+                // totalSupply for xTaboo
 
             setApr(APR)
         }
