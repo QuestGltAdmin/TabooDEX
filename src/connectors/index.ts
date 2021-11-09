@@ -77,8 +77,7 @@ export const walletconnect = new WalletConnectConnector({
         [ChainId.MAINNET]: RPC[ChainId.MAINNET]
     },
     bridge: 'https://bridge.walletconnect.org',
-    qrcode: true,
-    pollingInterval: 15000
+    qrcode: true
 })
 
 export const trustwallet = new WalletConnectConnector({
@@ -86,8 +85,7 @@ export const trustwallet = new WalletConnectConnector({
         [ChainId.MAINNET]: RPC[ChainId.MAINNET]
     },
     bridge: 'https://bridge.walletconnect.org',
-    qrcode: true,
-    pollingInterval: 15000
+    qrcode: true
 })
 
 // mainnet only
